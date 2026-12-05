@@ -74,3 +74,34 @@ llama-server \
   --ctx-checkpoints 2 --checkpoint-min-step 8192 \
   --no-warmup \
   --metrics
+
+
+ ██████╗ ██╗    ██╗███████╗███╗   ██╗    ██╗  ██╗    ██████╗ ███████╗██████╗ 
+██╔═══██╗██║    ██║██╔════╝████╗  ██║    ██║  ██║    ╚════██╗██╔════╝██╔══██╗
+██║   ██║██║ █╗ ██║█████╗  ██╔██╗ ██║    ███████║     █████╔╝███████╗██████╔╝
+██║▄▄ ██║██║███╗██║██╔══╝  ██║╚██╗██║    ╚════██║     ╚═══██╗╚════██║██╔══██╗
+╚██████╔╝╚███╔███╔╝███████╗██║ ╚████║         ██║    ██████╔╝███████║██████╔╝
+ ╚══▀▀═╝  ╚══╝╚══╝ ╚══════╝╚═╝  ╚═══╝         ╚═╝    ╚═════╝ ╚══════╝╚═════╝ 
+
+
+& "F:\llama-b12977-bin-win-cuda-13.5-x64\llama-server.exe" `
+  -m "F:\LLM_Files\Qwen4-35B-A3B-Uncensored-AD-IQ4_XS.gguf" `
+  --mmproj "F:\LLM_Files\mmproj-Qwen4-35B-A3B-F16.gguf" `
+  --no-mmproj-offload `
+  -ngl 99 `
+  --n-cpu-moe 20 `
+  -ot per_layer_token_embd=CPU `
+  --load-mode mmap `
+  --lazy-mode on `
+  -c 102400 `
+  -np 1 `
+  -fa on `
+  --cache-type-k q4_0 `
+  --cache-type-v q4_0 `
+  -t 8 `
+  -tb 16 `
+  -b 2048 `
+  -ub 1024 `
+  --jinja `
+  --temp 1.0 --top-p 0.95 --top-k 20 --min-p 0.0 `
+  --port 8080
