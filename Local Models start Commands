@@ -96,6 +96,7 @@ llama-server \
   --load-mode mmap `
   --lazy-mode on `
   -c 204800 `
+  -n 32768 `
   -np 1 `
   -fa on `
   -ctk q4_0 `
@@ -110,4 +111,5 @@ llama-server \
   --jinja `
   --temp 1.0 --top-p 0.95 --top-k 20 --min-p 0.0 `
   --port 8080
+
 
