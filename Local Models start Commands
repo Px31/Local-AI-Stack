@@ -89,17 +89,21 @@ llama-server \
   --mmproj "F:\LLM_Files\mmproj-Qwen4-35B-A3B-F16.gguf" `
   --no-mmproj-offload `
   -ngl 99 `
-  --n-cpu-moe 20 `
-  -ot per_layer_token_embd=CPU `
+  --cpu-moe `
+  --moe-cache-mib 9216 `
+  --moe-cache-cpu-share 0.0 `
+  -ot "per_layer_token_embd=CPU,blk\.40\..*=CUDA0" `
   --load-mode mmap `
   --lazy-mode on `
   -c 102400 `
   -np 1 `
   -fa on `
-  --cache-type-k q4_0 `
-  --cache-type-v q4_0 `
+  -ctk q4_0 `
+  -ctv q4_0 `
+  --spec-type draft-mtp `
+  --spec-draft-n-max 2 `
+  --spec-draft-ngl all `
   -t 8 `
-  -tb 16 `
   -b 2048 `
   -ub 1024 `
   --jinja `
