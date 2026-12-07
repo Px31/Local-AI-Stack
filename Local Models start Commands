@@ -90,11 +90,13 @@ llama-server \
   --no-mmproj-offload `
   -ngl 99 `
   --cpu-moe `
-  --moe-cache-mib 8192 `
+  --moe-cache-mib 7168 `
   --moe-cache-cpu-share 0.4 `
   -ot "per_layer_token_embd=CPU,blk\.40\..*=CUDA0" `
   --load-mode mmap `
-  -c 204800 `
+  -c 307200 `
+  --rope-scaling yarn `
+  --rope-scale 1.2 `
   -np 1 `
   -fa on `
   -ctk q4_0 `
