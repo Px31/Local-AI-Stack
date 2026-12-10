@@ -1,0 +1,39 @@
+ ███████╗████████╗██████╗  █████╗ ████████╗ █████╗
+██╔════╝╚══██╔══╝██╔══██╗██╔══██╗╚══██╔══╝██╔══██╗
+███████╗   ██║   ██████╔╝███████║   ██║   ███████║
+╚════██║   ██║   ██╔══██╗██╔══██║   ██║   ██╔══██║
+███████║   ██║   ██║  ██║██║  ██║   ██║   ██║  ██║
+╚══════╝   ╚═╝   ╚═╝  ╚═╝╚═╝  ╚═╝   ╚═╝   ╚═╝  ╚═╝
+
+# custom build "qwen4-abliterated" - Qwen4-35B-A3B from F:\LLM_Files (role-mapped GGUFs + MTP)
+# effective flags: --max-context 300000 --kv int8 --kv-resident 65536 --expert-cache auto --ple-io ram
+#                  --mtp --spec 3 --spec-min-p 0.5 --vision
+# API: http://127.0.0.1:8080/v1 (OpenAI) and /v1/messages (Anthropic) - model name: qwen4-35b-a3b
+
+& "C:\Users\Tonyboy17!\AppData\Local\Strata\terminal\current\bin\strata.cmd" serve `
+  --profile "C:\Users\Tonyboy17!\AppData\Local\Strata\install\strata-qwen4-35b-a3b-custom-qwen4-abliterated.json"
+
+
+
+██╗███╗   ███╗██████╗  ██████╗ ██████╗ ████████╗
+██║████╗ ████║██╔══██╗██╔═══██╗██╔══██╗╚══██╔══╝
+██║██╔████╔██║██████╔╝██║   ██║██████╔╝   ██║
+██║██║╚██╔╝██║██╔═══╝ ██║   ██║██╔══██╗   ██║
+██║██║ ╚═╝ ██║██║     ╚██████╔╝██║  ██║   ██║
+╚═╝╚═╝     ╚═╝╚═╝      ╚═════╝ ╚═╝  ╚═╝   ╚═╝
+
+# re-import from scratch (custom-named files need the explicit role mapping):
+
+& "C:\Users\Tonyboy17!\AppData\Local\Strata\terminal\current\bin\strata.cmd" install --yes --no-start `
+  --family qwen4-35b-a3b `
+  --model UD-IQ4_XS `
+  --gguf-dir "F:\LLM_Files" `
+  --gguf-file "shard1=F:\LLM_Files\Qwen4-35B-A3B-Uncensored-AD-IQ4_XS.gguf" `
+  --gguf-file "shard2=F:\LLM_Files\Qwen4-35B-A3B-PLE-Q4.gguf" `
+  --gguf-file "mmproj=F:\LLM_Files\mmproj-Qwen4-35B-A3B-F16.gguf" `
+  --custom-label qwen4-abliterated `
+  --context 300000 `
+  --mtp on
+
+# after import: hand-edit the run config args to add --ple-io ram and set --kv-resident 65536
+# run config: C:\Users\Tonyboy17!\AppData\Local\Strata\install\strata-qwen4-35b-a3b-custom-qwen4-abliterated.json
